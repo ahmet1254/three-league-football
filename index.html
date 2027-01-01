@@ -861,7 +861,7 @@ const flag=l=>{if(l>12&&window.bayrak)return bayrak(l==13?'US':'SA',30)+' ';cons
 const AD='Ahmet,Mehmet,Emre,Burak,Kerem,Yusuf,Mert,Arda,Furkan,Oğuz,Hakan,Serkan,Umut,Barış,Enes,Berkay,Onur,Kaan,Tolga,Selim,Yiğit,Ozan,Cem,Eren,Gökhan,Sinan,Taha,Alper,Deniz,Volkan,Batuhan'.split(','),
 SOY='Yılmaz,Kaya,Demir,Çelik,Şahin,Yıldız,Aydın,Özdemir,Arslan,Doğan,Kılıç,Aslan,Çetin,Kara,Koç,Kurt,Özkan,Şimşek,Polat,Korkmaz,Erdem,Güneş,Aktaş,Bulut,Keskin,Turan,Tekin,Acar,Uçar,Sönmez,Ateş,Bozkurt,Güler,Avcı,Taş,Sarı,Er'.split(',');
 function isim2(){if(S.v6)return;S.T.forEach(t=>t.p.forEach(p=>{if(!/ \d+$/.test(p.n))return;let k=p.id*7+3,n;do{n=AD[k%AD.length]+' '+SOY[(k*11+p.id)%SOY.length];k++}while(t.p.some(q=>q.n==n));p.n=n}));S.v6=1;save()}
-function cekil(b){if(!M)return;b.blur();if(!b.dataset.s){b.dataset.s=1;b.textContent='Emin misin? 3-0 hükmen yenilirsin (tekrar tıkla)';setTimeout(()=>{delete b.dataset.s;b.textContent='Maçtan çekil'},4000);return}if(M.net)return netBit('Maçtan çekildin');M.sc=[0,3];finish()}
+function cekil(b){if(!M)return;b.blur();if(!b.dataset.s){b.dataset.s=1;b.textContent=M.net?'Emin misin? (tekrar tıkla)':'Emin misin? 3-0 hükmen yenilirsin (tekrar tıkla)';setTimeout(()=>{delete b.dataset.s;b.textContent='Maçtan çekil'},4000);return}if(M.net)return netBit('Maçtan çekildin');M.sc=[0,3];finish()}
 const UT={};
 function ulke(l){const u=[0,0,0,1,2,3,4,5,6,7,1,8,9,0,0][l];if(UT[u])return UT[u];const c=document.createElement('canvas');c.width=90;c.height=60;const x=c.getContext('2d'),r=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},o=(col,a,b,q)=>{x.fillStyle=col;x.beginPath();x.arc(a,b,q,0,7);x.fill()};
  if(u==7){r('#009c3b',0,0,90,60);x.fillStyle='#ffdf00';x.beginPath();x.moveTo(45,6);x.lineTo(83,30);x.lineTo(45,54);x.lineTo(7,30);x.fill();o('#002776',45,30,13)}else if(u>7){const k=u==8?['#000','#fdda24','#ef3340']:['#ae1c28','#fff','#21468b'];k.forEach((c,i)=>u==8?r(c,i*30,0,30,60):r(c,0,i*20,90,20))}else if(u==6){r('#da291c',0,0,90,60);r('#046a38',0,0,36,60);o('#ffe900',36,30,12)}else if(u==5){r('#000',0,0,90,20);r('#d00',0,20,90,20);r('#ffce00',0,40,90,20)}else if(u==0){r('#e30a17',0,0,90,60);o('#fff',33,30,15);o('#e30a17',37,30,12);x.fillStyle='#fff';x.font='22px sans-serif';x.fillText('★',47,38)}else if(u==1){r('#fff',0,0,90,60);r('#ce1124',39,0,12,60);r('#ce1124',0,24,90,12)}else if(u>2){r(u==3?'#009246':'#0055a4',0,0,30,60);r('#fff',30,0,30,60);r(u==3?'#ce2b37':'#ef4135',60,0,30,60)}else{r('#aa151b',0,0,90,60);r('#f1bf00',0,15,90,30)}
@@ -999,7 +999,7 @@ function voltaHud(){g.textAlign='center';g.fillStyle='rgba(6,18,30,.9)';g.fillRe
 function start(dif,dur,ov){PEN=null;const va=VA&&!!ov;VA=false;[W,H]=va?VOLTA.pitch:[2700,1566];CX=W/2;CY=H/2;S.T.forEach(t=>t.p.forEach(p=>{delete p.mg;delete p.ms;delete p.mk;delete p.mf}));if(!ov)fit();const f=ov||fixture(),ids=ov||(f[0]==S.me?f:[f[1],f[0]]),slot=va?[[.5,.91],[.28,.68],[.72,.68],[.3,.34],[.7,.34]]:slots();
  M={volta:va,ko:MT?!!MT.ko:!ov&&!!S.cm,pen:null,st:[0,1].map(()=>({top:0,sut:0,isabet:0,pas:0,korner:0,ofsayt:0,faul:0,sari:0,kirmizi:0})),out:[],intro:ov&&!MT?null:0,buf:[],night:R()<.4,snow:!ov&&S.wk>=15&&S.wk<=27&&R()<.6,rain:!(S.wk>=15&&S.wk<=27)&&R()<.35,ref:{ref:1,d:{id:1},t:0,i:1,x:CX-170,y:CY+200,dx:1,dy:0,w:0},f,ids,dif,dur,min:0,half:1,sc:[0,0],P:[],b:{x:CX,y:CY,vx:0,vy:0,own:null,cool:0},set:null,aim:null,cel:null,off:[],last:null,txt:'',tt:0,cam:200,ctl:null};
  ids.forEach((id,t)=>S.T[id].p.filter((p,i)=>t==0?i<11:true).filter(p=>!p.inj).slice(0,va?5:11).forEach((d,i)=>{const s=slot[i],x=60+(1-s[1])*640*W/1200;M.P.push({d,t,i,hx:t?W-x:x,hy:(t?1-s[0]:s[0])*H,x:0,y:0,dx:t?-1:1,dy:0,yc:0,fl:0,cd:0})}));
- $('app').innerHTML=`<button onclick="tamEkran()">⛶ Tam ekran (T)</button> <button onclick="cekil(this)">Maçtan çekil</button><canvas id="cv" width="800" height="480"></canvas><div class="g"><span><b class="me">R</b> çalım (yön + R: farklı çalım)</span>&ensp;<span><b class="me">V</b> takım presi (basılı tut)</span>&ensp;<span><b class="me">WASD</b> yürü</span>&ensp;<span><b class="me">Shift</b> koş</span>&ensp;<span><b class="me">Fare</b> yön</span>&ensp;<span><b class="me">Sol tık</b> şut / vole, kafa, uzanma</span>&ensp;<span><b class="me">1/2/3/4</b> düz/plase/power/aşırtma</span>&ensp;<span><b class="me">Sağ tık</b> pas</span>&ensp;<span><b class="me">Q</b> ara pası</span>&ensp;<span><b class="me">E</b> orta</span>&ensp;<span><b class="me">F</b> oyuncu değiştir</span>&ensp;<span><b class="me">Z</b> kayarak müdahale</span>&ensp;<span><b class="me">X</b> ayakta müdahale</span>&ensp;<span><b class="me">C (basılı tut)</b> kaleci açılsın</span>&ensp;<span><b class="me">O</b> oyunu durdur / devam (çevrim içi: sadece oyun durunca, maçta 2 hak)</span>&ensp;</div>`;
+ $('app').innerHTML=`<button onclick="tamEkran()">⛶ Tam ekran (T)</button> <button class="cku" onclick="cekil(this)">Maçtan çekil</button><canvas id="cv" width="800" height="480"></canvas><div class="g"><span><b class="me">R</b> çalım (yön + R: farklı çalım)</span>&ensp;<span><b class="me">V</b> takım presi (basılı tut)</span>&ensp;<span><b class="me">WASD</b> yürü</span>&ensp;<span><b class="me">Shift</b> koş</span>&ensp;<span><b class="me">Fare</b> yön</span>&ensp;<span><b class="me">Sol tık</b> şut / vole, kafa, uzanma</span>&ensp;<span><b class="me">1/2/3/4</b> düz/plase/power/aşırtma</span>&ensp;<span><b class="me">Sağ tık</b> pas</span>&ensp;<span><b class="me">Q</b> ara pası</span>&ensp;<span><b class="me">E</b> orta</span>&ensp;<span><b class="me">F</b> oyuncu değiştir</span>&ensp;<span><b class="me">Z</b> kayarak müdahale</span>&ensp;<span><b class="me">X</b> ayakta müdahale</span>&ensp;<span><b class="me">C (basılı tut)</b> kaleci açılsın</span>&ensp;<span><b class="me">O</b> oyunu durdur / devam (çevrim içi: sadece oyun durunca, maçta 2 hak)</span>&ensp;</div>`;
  cv=$('cv');g=cv.getContext('2d');sound();M.all=M.P.slice();kickoff(0);
  cv.oncontextmenu=e=>e.preventDefault();cv.onmousedown=e=>{e.preventDefault();if(!M||M.guest||(M.net&&M.pz))return;if(M.tekrar){M.tekrar.i=1e9;return}if(M.aim)return;
   if(M.intro!=null){M.intro=null;return}if(M.tekrar){M.tekrar.i=1e9;return}if(M.fo)return;if(e.button==0&&hava(M.ctl))return;
@@ -1974,7 +1974,7 @@ function avantaj(dt){const a=M.av;if(!a)return;a.t-=dt;const o=M.b.own;
 const SMOD={d:'DÜZ',p:'PLASE',s:'POWER',a:'AŞIRTMA'};
 const lim=(v,a,b)=>Math.max(a,Math.min(b,v));
 const insan=p=>!p.t||p==M.c2;
-function nisan(p){const m=p==M.ctl||p==M.c2?M.mouse:null,[ix,iy]=p==M.ctl?input():[0,0];let x=p.dx,y=p.dy;if(m){x=m.x-p.x;y=m.y-p.y}else if(ix||iy){x=ix;y=iy}const n=Math.hypot(x,y)||1;return[x/n,y/n]}
+function nisan(p){const c2_=p==M.c2&&p!=M.ctl&&M.U&&!M.guest,k2_=M.K2||{},m=c2_?M.m2:p==M.ctl||p==M.c2?M.mouse:null,[ix,iy]=p==M.ctl?input():c2_?[(k2_.d||0)-(k2_.a||0),(k2_.s||0)-(k2_.w||0)]:[0,0];let x=p.dx,y=p.dy;if(m){x=m.x-p.x;y=m.y-p.y}else if(ix||iy){x=ix;y=iy}const n=Math.hypot(x,y)||1;return[x/n,y/n]}
 // yön + güç + mod -> hız, hedef yükseklik
 function sutPlan(p,q,mod){const[dx,dy]=nisan(p),sh=p.i?p.d.a[0]:50,gx=dx>=0?W:0,taban=(120+sh*6)*1.85,tasti=q>.9;
  let v=taban*({d:.82+.4*q,p:.72+.25*q,s:1.2+.35*q,a:.55+.2*q}[mod]),yuk={d:8+48*q,p:18+44*q,s:q<.45?0:12+46*q,a:42}[mod];if(tasti)yuk=115+400*(q-.9);
@@ -2050,7 +2050,7 @@ function durum(x){$('nd').textContent=x}
 function atla(){if(!M)return;if(M.intro!=null)M.intro=null;else if(M.tekrar)M.tekrar.i=1e9;else if(M.cel)M.cel.w=0}
 function ayar(){const h=$('nhv').value;const v=$('nmd').value=='v';return{volta:v,dur:+$('nsu').value,rain:!v&&(h=='y'||(h=='r'&&R()<.3)),snow:!v&&h=='k',night:h=='g'||(h=='r'&&R()<.4)}}
 function macKur(A,B,guest,o){const a=S.T.push(A)-1,b=S.T.push(B)-1;VA=!!o.volta;window.mvHz=guest||o.ut?0:1;start(1,o.dur,[a,b]);window.mvNet&&mvNet(o,B,guest);M.net=1;M.ko=true;Object.assign(M,{rain:o.rain,snow:o.snow,night:o.night,mek:o.mek??M.mek});M.guest=guest;M.K2={};M.all=M.P.slice();$('net').hidden=true;
- if(guest){cv.addEventListener('mousedown',e=>{yolla({md:e.button});if(e.button==0)yolla({skip:1})});NI=setInterval(()=>M&&M.mouse&&yolla({m:M.mouse}),50)}}
+ if(guest){cv.addEventListener('mousedown',e=>{yolla({md:e.button});if(e.button==0)yolla({skip:1})});NI=setInterval(()=>M&&M.mouse&&!window.mobil&&yolla({m:M.mouse}),50)}}
 function misafir(fn){const k=K,c=M.chg,m=M.mouse;K=M.K2;M.chg=M.chg2;M.mouse=M.m2;try{fn()}finally{if(M){M.chg2=M.chg;M.chg=c;M.mouse=m}K=k}}
 function resim(){const n=performance.now(),c=M.cel,t=M.set,b=M.b,r=M.ref;return{ty:'s',kc:M.kartc&&{f:kod(M.kartc.f),t:M.kartc.t},ka:M.ka,pn:M.pen,yr:M.half,P:M.P.map(p=>[kod(p),p.x,p.y,p.dx,p.dy,p.sl||0,p.down||0,p.yc||0,n-(p.kk||-1e9),n-(p.tk||-1e9),p.sk||0,n-(p.hv||-1e9),p.hk||0,n-(p.ds||-1e9),p.dal||0,p.yon||0,p.kz||0,p.sd||0,p.sT||0,p.yan||1,...ekR(p,n)]),ek:ekD(n),r:[r.x,r.y,r.dx,r.dy,r.w],b:[b.x,b.y,b.z||0,b.vx,b.vy,kod(b.own)],sc:M.sc,min:M.min,txt:M.txt,tt:M.tt,c:c&&[c.k,c.t,c.w,kod(c.p),c.kos||0],s:t&&[t.type,t.t,kod(t.q)],a:M.aim&&{...M.aim},u:kod(M.c2),h:M.chg2&&[M.chg2.k,n-M.chg2.t]}}
 function uygula(d){const n=performance.now();if(M.guest&&d.sc[0]+d.sc[1]>M.sc[0]+M.sc[1])golCal();M.ka=d.ka;M.kartc=d.kc?{f:by(d.kc.f),t:d.kc.t}:null;if(d.yr){M.pen=d.pn;M.half=d.yr}M.P=d.P.map(a=>{const p=by(a[0]);[,p.x,p.y,p.dx,p.dy,p.sl,p.down,p.yc]=a;p.kk=n-a[8];p.tk=n-a[9];p.sk=a[10];p.hv=n-a[11];p.hk=a[12];p.ds=n-a[13];p.dal=a[14]||0;p.yon=a[15]||0;p.kz=a[16]||0;p.sd=a[17];p.sT=a[18];p.yan=a[19];if(a.length>20)ekU(p,a,n);return p});const r=M.ref;[r.x,r.y,r.dx,r.dy,r.w]=d.r;const b=M.b;[b.x,b.y,b.z,b.vx,b.vy]=d.b;b.own=by(d.b[5])||null;ekDU(d,n);Object.assign(M,{sc:d.sc,min:d.min,txt:d.txt,tt:d.tt,aim:d.a});
@@ -2802,7 +2802,7 @@ function ut(){ilkKadro();const b=(a,t)=>`<button data-ut="${a}">${t}</button>`,k
  let h=utUst(U,tab,esc,logo(),msg);msg='';
  if(tab=='kadro')h+=utKadro(U,esc);
  if(tab=='paket')h+=pktUI(paketler(),U.para,esc);
- if(tab=='ayar')h+=`<p>İsim <input data-utk="ad" maxlength="22" value="${esc(k.ad)}"></p><p>Renkler <input type="color" data-utk="c1" value="${k.c1}"><input type="color" data-utk="c2" value="${k.c2}"></p><p>Forma <select data-utk="kit">${Object.entries(KITS).map(([v,a])=>`<option value="${v}" ${v==k.kit?'selected':''}>${a[0]}</option>`).join('')}</select></p>${utLogoSec(k)}`;
+ if(tab=='ayar')h+=`<p>İsim <input data-utk="ad" maxlength="22" value="${esc(k.ad)}"></p><p>Renkler <input type="color" data-utk="c1" value="${k.c1}"><input type="color" data-utk="c2" value="${k.c2}"></p>${utFormaSec(k)}${utLogoSec(k)}`;
  ov('ut',h)}
 
 addEventListener('click',e=>{const pi_=e.target.closest&&e.target.closest('[data-pki]');if(pi_){e.stopPropagation();return pktIc(paketler()[+pi_.dataset.pki])}const x=e.target.closest&&e.target.closest('[data-ut]');if(!x)return;e.stopPropagation();const a=x.dataset.ut;
@@ -3362,6 +3362,10 @@ body.mobil #pitch .p,body.mobil .s[data-id],body.mobil .s[data-ut],body.mobil #p
 #cihaz .gnc{max-width:680px;margin-bottom:16px}#cihaz .gnc section{background:#1c1e22;border-radius:8px;padding:14px 18px}#cihaz .gnc h2{margin:0 0 10px;font-size:20px;color:#ffd23f}
 #cihaz .gnc ul{list-style:none;margin:0;padding:0}#cihaz .gnc li{padding:9px 0;border-top:1px solid #ffffff1c}#cihaz .gnc li b{display:block;font-size:16px}#cihaz .gnc li span{display:block;color:#c9ced6;font-size:15px;line-height:1.4;margin-top:2px}
 #tus.pis #t_al{--b:11.5!important;margin:0 2.6vmin 2.6vmin 0;background:#ffd23fd9!important;border-color:#fff3b8!important}#tus.pis #t_al svg{stroke:#141517;width:52%;height:52%}#tus.pis #t_al span{position:absolute;top:106%;font-size:2.4vmin}
+
+.cku{display:none}.neton .cku{display:inline-block}#pz button.mck{background:#a3202c!important;color:#fff!important}
+.fmb{display:flex;align-items:center;gap:14px;max-width:760px;background:#1c1e22;border-radius:10px;padding:12px 16px;margin:8px 0 12px;box-sizing:border-box;flex-wrap:wrap}.fmb figure{margin:0;text-align:center}.fmb img{width:132px;height:auto;display:block}.fmb figcaption{font-size:13px;color:#c9ced6;margin-top:2px}.fmb b{font-size:22px}
+.lgg.fmg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.lgg.fmg img{width:70px}.lgg.fmg span{font-size:13px;line-height:1.15;margin-top:4px;text-align:center}
 </style>
 <script>
 (()=>{
@@ -4546,7 +4550,9 @@ const el_=i=>document.getElementById(i),ikon=(id,k,ad)=>{const b=el_(id);if(b.da
 const tusB=(k,a)=>dispatchEvent(new KeyboardEvent(a?'keydown':'keyup',{key:k})),fare=(b,a)=>a?cv.dispatchEvent(new MouseEvent('mousedown',{button:b,cancelable:true})):dispatchEvent(new MouseEvent('mouseup',{button:b}));
 /* dinamik joystick: parmağın değdiği yerde açılır, eğim hızı belirler */
 const jz=el_('jz'),jb=el_('jb'),jt=jb.firstChild;let jo=null,jd={};
-const jYaz=(x,y)=>{const n=Math.hypot(x,y),o=n<.14?0:1;if(!M)return;if(M.guest){const s={a:o&&x<-.35,d:o&&x>.35,w:o&&y<-.35,s:o&&y>.35};for(const k in s)if(!!jd[k]!=s[k]){jd[k]=s[k];tusB(k,s[k])}return}K.d=o?Math.max(0,x):0;K.a=o?Math.max(0,-x):0;K.s=o?Math.max(0,y):0;K.w=o?Math.max(0,-y):0};
+/* katılan oyuncu: joystick yönü tam açıyla gider, duruş hemen bildirilir */
+let jA=[0,0,0];const jAg=(x,y)=>{x=Math.round(x*100)/100;y=Math.round(y*100)/100;const n=performance.now(),[a,b,t]=jA;if(x===a&&y===b||n-t<33&&(x||y)&&(a||b))return;jA=[x,y,n];yolla({j:[x,y]})};setInterval(()=>{if(!M||!M.guest||!jo)return;const x=(K.d||0)-(K.a||0),y=(K.s||0)-(K.w||0);jAg(x,y)},40);
+const jYaz=(x,y)=>{const n=Math.hypot(x,y),o=n<.14?0:1;if(!M)return;if(M.guest){K.d=o?Math.max(0,x):0;K.a=o?Math.max(0,-x):0;K.s=o?Math.max(0,y):0;K.w=o?Math.max(0,-y):0;jAg(o?x:0,o?y:0);const s={a:o&&x<-.35,d:o&&x>.35,w:o&&y<-.35,s:o&&y>.35};for(const k in s)if(!!jd[k]!=s[k]){jd[k]=s[k];tusB(k,s[k])}return}K.d=o?Math.max(0,x):0;K.a=o?Math.max(0,-x):0;K.s=o?Math.max(0,y):0;K.w=o?Math.max(0,-y):0};
 jz.onpointerdown=e=>{if(jo)return;e.preventDefault();tamE();jz.setPointerCapture(e.pointerId);const r=jb.offsetWidth/2||60,z=jz.getBoundingClientRect(),x=lim(e.clientX,z.left+r+4,z.right-r),y=lim(e.clientY,z.top+r,innerHeight-r-6);jo={id:e.pointerId,x,y,r};jb.style.left=x-r+'px';jb.style.top=y-r+'px';jb.style.bottom='auto';jb.classList.add('ac');jHar(e)};
 const jHar=e=>{if(!jo||e.pointerId!=jo.id)return;let x=(e.clientX-jo.x)/(jo.r*.78),y=(e.clientY-jo.y)/(jo.r*.78);const n=Math.hypot(x,y);if(n>1.35){jo.x+=(x-x/n*1.35)*jo.r*.5;jo.y+=(y-y/n*1.35)*jo.r*.5;jb.style.left=jo.x-jo.r+'px';jb.style.top=jo.y-jo.r+'px'}if(n>1){x/=n;y/=n}jt.style.transform=`translate(${x*jo.r*.56}px,${y*jo.r*.56}px)`;jYaz(x,y)};
 jz.onpointermove=jHar;jz.onpointerup=jz.onpointercancel=e=>{if(!jo||e.pointerId!=jo.id)return;jo=null;jb.classList.remove('ac','kos');jb.style.cssText='';jt.style.transform='';jYaz(0,0)};
@@ -4796,15 +4802,17 @@ const yukle=()=>{const H_=HU(),b=M.b;H_.K=K;H_.m=M.mouse;H_.chg=M.chg;if(M.ctl!=
  const a0=etk[0],a1=etk[1];if(a0){K=a0.K;M.mouse=a0.m;M.chg=a0.chg;M.ctl=a0.p;M.kmod=a0.mod}M.K2=a1?a1.K:{};M.m2=a1?a1.m:null;M.chg2=a1?a1.chg:null;M.c2=a1?a1.p:null;M.kc=[0,1].map(t=>M.U.some(u=>u.t===t&&u.K&&u.K.c))};
 const bosalt=()=>{if(!M||!M.U)return;const H_=HU(),[a0,a1]=etk;if(M.pz)M.U.forEach(u=>u.K={});if(a0){a0.chg=M.chg;cozU(a0,M.ctl)}if(a1){a1.chg=M.chg2;cozU(a1,M.c2)}else M.c2=null;pasifler.forEach(u=>{if(M.b.own!==u.p)u.chg=null});pasifler.length=0;
  K=H_.K;M.mouse=H_.m;M.chg=H_.chg;M.ctl=H_.p};
-const st9=step;step=function(dt){if(!M||!M.U||M.guest||M.pz)return st9(dt);yukle();try{st9(dt)}finally{bosalt()}};
+/* duran topta (santra, frikik, taç, korner) kullanan oyuncu joystick ya da fareyle döner */
+const duranDon=dt=>{const q=M.set&&!M.aim&&!M.cel&&M.set.q,u=q&&uBul(q);if(!u||q===M.ctl)return;const k=u.K||{},x=u.m?u.m.x-q.x:(k.d||0)-(k.a||0),y=u.m?u.m.y-q.y:(k.s||0)-(k.w||0);if(!x&&!y)return;const a=Math.atan2(q.dy,q.dx),d=Math.atan2(y,x)-a,f=Math.atan2(Math.sin(d),Math.cos(d)),h=7*dt,n=a+Math.max(-h,Math.min(h,f));q.dx=Math.cos(n);q.dy=Math.sin(n)};
+const st9=step;step=function(dt){if(!M||!M.U||M.guest||M.pz)return st9(dt);yukle();duranDon(dt);try{st9(dt)}finally{bosalt()}};
 /* uzaktaki oyuncunun hareketi kendi yuvasında çalışır */
-const yuva=(u,fn)=>{const k=K,c=M.chg,m=M.mouse,o=M.ctl,md=M.mod;K=u.K;M.mouse=u.m;M.chg=u.chg;if(u.mod)M.mod=u.mod;let np=u.p;if(u.t){M.c2=u.p;M.chg2=u.chg;M.K2=u.K}else M.ctl=u.p;
+const yuva=(u,fn)=>{const k=K,c=M.chg,m=M.mouse,o=M.ctl,md=M.mod;K=u.K;M.mouse=u.m;M.chg=u.chg;if(u.mod)M.mod=u.mod;let np=u.p;if(u.t){M.c2=u.p;M.chg2=u.chg;M.K2=u.K;M.m2=u.m}else M.ctl=u.p;
  try{fn()}finally{if(M){np=u.t?M.c2:M.ctl;u.chg=u.t&&M.chg2===null&&u.chg?null:M.chg;M.chg=c;M.mouse=m;M.mod=md;M.ctl=o;cozU(u,np);if(M.U)M.ctl=HU().p}K=k}};
-const girdi=(u,d)=>{if(!M||!M.U||M.guest)return;const t=u.t;if(d.dur)return durdur(t);if(d.sub)return degisim(t,d.sub[0],d.sub[1]);if(M.pz)return;if(d.skip)return atla();if('mod'in d){if(/^[dpsa]$/.test(d.mod))u.mod=d.mod;return}if(d.dz){u.dz=1;return}if('m'in d){const q=d.m;u.m=q&&isFinite(q.x)&&isFinite(q.y)?{x:+q.x,y:+q.y}:null;return}if(d.pk){if(u.chg&&/^[Rqe]$/.test(d.pk))u.chg.k=d.pk;return}
+const girdi=(u,d)=>{if(!M||!M.U||M.guest)return;const t=u.t;if(d.dur)return durdur(t);if(d.sub)return degisim(t,d.sub[0],d.sub[1]);if(M.pz)return;if(d.skip)return atla();if('j'in d){const q=d.j;if(!q||!isFinite(q[0])||!isFinite(q[1]))return;const x=lim(+q[0],-1,1),y=lim(+q[1],-1,1);u.jy=1;u.m=null;Object.assign(u.K,{d:Math.max(0,x),a:Math.max(0,-x),s:Math.max(0,y),w:Math.max(0,-y)});return}if('mod'in d){if(/^[dpsa]$/.test(d.mod))u.mod=d.mod;return}if(d.dz){u.dz=1;return}if('m'in d){const q=d.m;u.m=q&&isFinite(q.x)&&isFinite(q.y)?{x:+q.x,y:+q.y}:null;return}if(d.pk){if(u.chg&&/^[Rqe]$/.test(d.pk))u.chg.k=d.pk;return}
  if(d.ty=='atan'){if(M.aim&&M.aim.t===t)atanYap(+d.k,{t});return}
  if(d.vur){if(M.aim&&M.set&&(!uSahip(M.set.q)||M.set.q===u.p))vurus(t,d.vur);return}
- if(d.kd!==undefined){const k=String(d.kd).slice(0,12);if(/^[1-4]$/.test(k)&&!M.aim){u.mod={1:'d',2:'p',3:'s',4:'a'}[k];return}u.K[k]=1;if(M.aim)penSec(t,k);else if(!M.cel&&k!='t')yuva(u,()=>tus(u.p,k));return}
- if(d.ku!==undefined){const k=String(d.ku).slice(0,12);yuva(u,()=>release(k));u.K[k]=0;return}
+ if(d.kd!==undefined){const k=String(d.kd).slice(0,12);if(/^[1-4]$/.test(k)&&!M.aim){u.mod={1:'d',2:'p',3:'s',4:'a'}[k];return}if(!(u.jy&&/^[wasd]$/.test(k)))u.K[k]=1;if(M.aim)penSec(t,k);else if(!M.cel&&k!='t')yuva(u,()=>tus(u.p,k));return}
+ if(d.ku!==undefined){const k=String(d.ku).slice(0,12);yuva(u,()=>release(k));if(!(u.jy&&/^[wasd]$/.test(k)))u.K[k]=0;return}
  if(d.md!==undefined)return yuva(u,()=>{if(d.md==0&&u.p&&hava(u.p))return;const k={0:'L',2:'R'}[d.md];if(k&&u.p&&M.b.own===u.p&&!M.cel&&!M.aim)M.chg={k,p:u.p,t:performance.now()}});
  if(d.mu!==undefined)yuva(u,()=>{if(u.dz)M.dz=1;u.dz=0;release({0:'L',2:'R'}[d.mu])})};
 /* değiştir tuşu: takım arkadaşının futbolcusunu atlar */
@@ -5798,12 +5806,12 @@ const kdMac=(k,w)=>{const t=S.T[M.ids[w]],saha=M.P.filter(p=>p.t==w),f=M.volta?n
  return{k,t,f,sl:M.volta?KDV:kdSl(f),sa:saha.map(p=>[p.d,p.i]),ye:t.p.filter(d=>!d.inj&&!M.out.includes(d)&&!M.all.some(p=>p.d==d)),yer,kalan,oz:[['Kalan değişiklik',kalan]]}};
 duraklat=function(){if(!M)return;if(!M.pz)kdTemiz();M.pz=1;M.sonra=null;M.chg=null;K={};const c=kdMac('p',0);Object.assign(c,{yap:(a,b)=>{const at=x=>x.i!=null?`data-c="${x.i}"`:`data-g="${x.p.id}"`;if((a.i==null||b.i==null)&&c.kalan<1)return'Değişiklik hakkın bitti (5).';const e=c.yer.get(a.p)||c.yer.get(b.p),o=e.d;degis(at(a),at(b));if(e.d===o)return'Bu ikisi değişemez.'},
   diz:f=>{M.mvf=f;if(!M.deneme&&!M.mt)S.f=f;if(M.mt&&mtVar())mtVar().f=f;kdHat(0,f);mvUyg()},ciz:()=>duraklat()});
- panel(`<h2>OYUN DURDU</h2><button data-a="devam">${window.mobil?'Devam et':'Devam et (O)'}</button>${kdHtml(c)}${tablo()}`,k=>{if(k.a){kdTemiz();devam()}})};
+ panel(`<h2>OYUN DURDU</h2><button data-a="devam">${window.mobil?'Devam et':'Devam et (O)'}</button> ${cekDug()}${kdHtml(c)}${tablo()}`,k=>{if(k.a){kdTemiz();devam()}})};
 /* çevrim içi: iki taraf da kendi kadrosunu görür */
 let kdNh='';
 molaGoster=function(el){el.hidden=true;const acik=!!(M&&M.net&&M.pz),d=$('pz');if(!acik){if(M&&M.net&&d){d.remove();kdTemiz()}kdNh='';return}
  const w=bT(),c=kdMac('n',w),hak=(M.hak||[3,3])[w];c.fk=1;c.oz.push(['Kalan durdurma',hak]);Object.assign(c,{yap:(a,b)=>{const s=c.yer.get(a.p)||c.yer.get(b.p),g=c.yer.get(a.p)?b.p:a.p;if(!c.yer.has(g)&&c.kalan<1)return'Değişiklik hakkın bitti (5).';M.guest?yolla({sub:[kod(s),g.id]}):degisim(w,kod(s),g.id)},ciz:()=>{kdNh='';molaGoster(el)}});
- const h=`<h2>${M.mola||'OYUN DURDU'}</h2><button data-a="devam">Devam et</button>${kdHtml(c)}`;if(d&&h==kdNh)return;kdNh=h;const y=d?d.scrollTop:0;panel(h,a=>{if(a.a){kdTemiz();durdur()}});$('pz').scrollTop=y};
+ const h=`<h2>${M.mola||'OYUN DURDU'}</h2><button data-a="devam">Devam et</button> ${cekDug()}${kdHtml(c)}`;if(d&&h==kdNh)return;kdNh=h;const y=d?d.scrollTop:0;panel(h,a=>{if(a.a){kdTemiz();durdur()}});$('pz').scrollTop=y};
 const kdDs=degisim;degisim=function(){const r=kdDs.apply(this,arguments);if(M)mvUyg();return r};
 /* çevrim içi maçta iki takımın dizilişi de maça gider */
 window.mvNet=(o,B,guest)=>{if(!M)return;if(!guest){o.f=S.f;o.f2=o.ut&&FORM[B.f]?B.f:S.f}if(!FORM[o.f]||!FORM[o.f2]||M.volta)return;M.mvf=o.f;M.mvf2=o.f2;kdHat(0,o.f);kdHat(1,o.f2);mvUyg()};
@@ -5913,6 +5921,9 @@ const ggAl=()=>{if(!ggAc())return ggKapat();const U=utVeri(),s=ggSira();U.gg={g:
 setInterval(()=>{const k=$('cihaz');if(!k)return;const ana=!k.hidden&&!M&&k.querySelector('.ynm');if(!ana)return ggKapat();if(document.hidden||document.getElementById('gg')||document.getElementById('pka')||window.YUK&&YUK.on||ggGec===gnBg())return;try{if(ggAc())ggGoster()}catch(e){ggGec=gnBg();console.error('günlük ödül',e)}},600);
 /* sürüm notları: en yenisi en üstte */
 const GNC=[['1 Ocak 2027',[
+ ['Forma önizleme','Ultimate Team’de formaları görerek seçersin; ön ve arka yüzü kendi renklerinle görünür.'],
+ ['Telefonda yön verme','Multiplayer ve Ultimate maçlarında pas ve şut joystickin gösterdiği yöne gider, duran topta oyuncun joystickle döner.'],
+ ['Maçtan çekil','Düğme artık oyunu durdurunca çıkan ekranda.'],
  ['Günlük giriş ödülü','Her gün 20 TCoin. Her 4. girişte ayrıca bedava oyuncu paketi.'],
  ['Kuş bakışı tekrarı düzeldi','Faul tekrarındaki “Kuş bakışı” artık gerçekten yukarıdan gösteriyor.'],
  ['Pas isteme düzeldi','F ile (telefonda küçük sarı düğme) isteyince arkadaşın topu ileri değil sana atar, oyuncun topu karşılamaya gider.'],
@@ -5922,6 +5933,28 @@ const GNC=[['1 Ocak 2027',[
  ['Yeni ana menü','Ana menü, Penaltılar ve Botla Maç ekranları yenilendi.'],
  ['Mevki dışı oyuncu','Kendi mevkisinde oynamayan oyuncu güç kaybeder, kadroda ünlemle görünür.']]]];
 window.gncUI=()=>`<h1 class="gnh">Güncellemeler</h1><div class="gnc">${GNC.map(([t,l])=>`<section><h2>${t}</h2><ul>${l.map(([b,a])=>`<li><b>${b}</b><span>${a}</span></li>`).join('')}</ul></section>`).join('')}</div>`;
+
+/* ===================== ULTIMATE: FORMA SEÇİMİ (ÖNİZLEMELİ) ===================== */
+/* maçta formayı boyayan desenin aynısı (FORMA) düz bir forma kalıbına çizilir */
+const FMO=new Map(),fmKo=h=>{const n=parseInt(String(h).slice(1),16);return((n>>16)*299+(n>>8&255)*587+(n&255)*114)/1000};
+const fmYol=c=>{c.beginPath();c.moveTo(76,16);c.quadraticCurveTo(100,38,124,16);c.lineTo(152,26);c.lineTo(192,68);c.lineTo(164,98);c.lineTo(148,84);c.lineTo(150,204);c.quadraticCurveTo(100,214,50,204);c.lineTo(52,84);c.lineTo(36,98);c.lineTo(8,68);c.lineTo(48,26);c.closePath()};
+const formaRes=(k,c1,c2,arka,im)=>{const ad=[k,c1,c2,arka?1:0].join('|');if(!im&&FMO.has(ad))return FMO.get(ad);const cv_=document.createElement('canvas');cv_.width=300;cv_.height=324;const c=cv_.getContext('2d');c.scale(1.5,1.5);
+ const t=document.createElement('canvas');t.width=512;t.height=256;const g_=t.getContext('2d');g_.fillStyle=c1;g_.fillRect(0,0,512,256);if(k!='tek')window.FORMA(g_,k,c1,c2);
+ c.save();fmYol(c);c.clip();c.fillStyle=c1;c.fillRect(0,0,200,216);/* gövde: dokunun ön ya da arka yarısı */
+ if(arka){c.drawImage(t,384,0,128,256,48,14,52,196);c.drawImage(t,0,0,128,256,100,14,52,196)}else c.drawImage(t,128,0,256,256,48,14,104,196);
+ c.fillStyle=c2;c.save();c.translate(178,83);c.rotate(-.82);c.fillRect(-24,-4,48,8);c.restore();c.save();c.translate(22,83);c.rotate(.82);c.fillRect(-24,-4,48,8);c.restore();
+ const s=c.createLinearGradient(0,0,200,0);s.addColorStop(0,'#0005');s.addColorStop(.3,'#fff2');s.addColorStop(.55,'#0000');s.addColorStop(1,'#0006');c.fillStyle=s;c.fillRect(0,0,200,216);c.strokeStyle='#0004';c.lineWidth=2;for(const x of[50,150]){c.beginPath();c.moveTo(x,28);c.lineTo(x+(x<100?2:-2),86);c.stroke()}c.restore();
+ c.lineWidth=6;c.strokeStyle=c2;c.lineJoin='round';c.beginPath();c.moveTo(76,16);arka?c.quadraticCurveTo(100,24,124,16):c.quadraticCurveTo(100,38,124,16);c.stroke();fmYol(c);c.lineWidth=2;c.strokeStyle='#0008';c.stroke();
+ if(arka){const y=fmKo(c1)>150;c.font="800 78px 'Barlow Condensed',Impact,sans-serif";c.textAlign='center';c.lineWidth=7;c.strokeStyle=y?'#fff':'#14161b';c.fillStyle=y?'#14161b':'#fff';c.strokeText('10',100,132);c.fillText('10',100,132)}
+ else if(im&&im.width)try{const h=26,w=h*im.width/im.height;c.drawImage(im,128-w/2,52,w,h)}catch(e){}
+ const u=cv_.toDataURL();if(!im){if(FMO.size>160)FMO.clear();FMO.set(ad,u)}return u};
+window.utFormaSec=k=>{const s=window.KITS[k.kit]?k.kit:'cubuklu',E=Object.entries(window.KITS);setTimeout(()=>{const r=document.querySelector('#ut .fmb img');if(!r)return;const a=crest({n:k.ad,c1:k.c1,c2:k.c2,logo:utTakim().logo}),im=new Image();im.onload=()=>{try{if(r.isConnected)r.src=formaRes(s,k.c1,k.c2,false,im)}catch(e){}};im.src=a},0);
+ return`<div class="lgs"><h3>Forma</h3><p>Bir forma seç, kendi renklerinle boyanır. Maçta bununla oynarsın.</p><div class="fmb"><figure><img src="${formaRes(s,k.c1,k.c2)}" alt="${window.KITS[s][0]} forma, ön"><figcaption>Ön</figcaption></figure><figure><img src="${formaRes(s,k.c1,k.c2,true)}" alt="${window.KITS[s][0]} forma, arka"><figcaption>Arka</figcaption></figure><b>${window.KITS[s][0]}</b></div><div class="lgg fmg">${E.map(([v,a])=>`<button type="button" data-utfm="${v}" class="${v==s?'me':''}" aria-pressed="${v==s}"><img src="${formaRes(v,k.c1,k.c2)}" alt=""><span>${a[0]}</span></button>`).join('')}</div></div>`};
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-utfm]');if(!b||!window.KITS[b.dataset.utfm])return;e.stopPropagation();utVeri().k.kit=b.dataset.utfm;utYaz();const u=document.getElementById('ut'),y=u?u.scrollTop:0;utMesaj('');const n=document.getElementById('ut');if(n)n.scrollTop=y},true);
+/* ===================== MAÇTAN ÇEKİL: DURDURMA EKRANINDA ===================== */
+window.cekDug=()=>'<button type="button" id="mck" class="mck" onclick="event.stopPropagation();cekil(this)">Maçtan çekil</button>';
+/* durdurma hakkı sınırlı olduğu için çevrimiçi maçta üstteki düğme de kalır */
+setInterval(()=>document.body.classList.toggle('neton',!!(M&&M.net)),300);
 
 })();
 </script>
